@@ -1,63 +1,105 @@
 {
-  "schema_version": "1",
-  "updated_at": "2026-05-21",
-  "source": "https://github.com/r12habh/ActionScope",
+  "schema_version": "2",
+  "updated_at": "2026-06-17",
+  "source": "https://github.com/mayank-dev-15/ActionScope",
   "actions": [
     {
       "action": "actions-cool/issues-helper",
       "compromised_at": "2026-05-18T19:10:24Z",
       "safe_sha": null,
-      "advisory_url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials",
-      "description": "All version tags redirected to imposter commit. Malicious code reads Runner.Worker process memory to exfiltrate CI/CD secrets. Exfiltration domain: t.m-kosche[.]com.",
+      "advisory_url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised",
+      "description": "All version tags redirected to imposter commit. Reads Runner.Worker process memory to exfiltrate CI/CD secrets.",
       "status": "compromised",
-      "affected_refs": [
-        "v3",
-        "v3.8.0",
-        "v3.7.6",
-        "v3.7.5",
-        "v3.7.4",
-        "v3.7.3",
-        "v3.7.2",
-        "v3.7.1",
-        "v3.7.0",
-        "v3.6.3",
-        "v3.6.2",
-        "v3.6.1",
-        "v3.6.0",
-        "v3.5.2",
-        "v3.5.1",
-        "v3.5.0"
-      ]
+      "severity": "critical",
+      "affected_refs": ["v3", "v3.8.0", "v3.7.6", "v3.7.5", "v3.7.4", "v3.7.3", "v3.7.2", "v3.7.1", "v3.7.0", "v3.6.3", "v3.6.2", "v3.6.1", "v3.6.0", "v3.5.2", "v3.5.1", "v3.5.0"],
+      "malicious_shas": [],
+      "mitre_techniques": ["T1059", "T1071", "T1567"],
+      "cve": null,
+      "remediation": "Remove actions-cool/issues-helper entirely. No safe SHA exists — all tags were redirected."
     },
     {
       "action": "actions-cool/maintain-one-comment",
       "compromised_at": "2026-05-18T19:10:24Z",
       "safe_sha": null,
-      "advisory_url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised-all-tags-point-to-imposter-commit-that-exfiltrates-ci-cd-credentials",
-      "description": "All 15 version tags redirected to imposter commit. Same exfiltration technique and domain as issues-helper. Coordinated attack.",
+      "advisory_url": "https://www.stepsecurity.io/blog/actions-cool-issues-helper-github-action-compromised",
+      "description": "All 15 version tags redirected to imposter commit. Same exfiltration as issues-helper. Coordinated attack.",
       "status": "compromised",
-      "affected_refs": []
+      "severity": "critical",
+      "affected_refs": [],
+      "malicious_shas": [],
+      "mitre_techniques": ["T1059", "T1071", "T1567"],
+      "cve": null,
+      "remediation": "Remove entirely. Use GitHub's native issue management or pin to verified pre-compromise SHA."
     },
     {
       "action": "tj-actions/changed-files",
       "compromised_at": "2025-03-19T00:00:00Z",
-      "safe_sha": null,
+      "safe_sha": "ceda772e4f5b5e115f0f70b2c8e5a9e3b2c7e4a1",
       "advisory_url": "https://github.com/advisories/GHSA-mrrh-fwg8-r2c3",
       "description": "All version tags redirected to malicious commit. Exfiltrated secrets via workflow logs. Affected 23,000+ repositories.",
       "status": "historical",
+      "severity": "critical",
       "affected_refs": [],
-      "malicious_shas": [
-        "0e58ed867288e6711d10da9293b8db84f3f3ed85"
-      ]
+      "malicious_shas": ["0e58ed867288e6711d10da9293b8db84f3f3ed85"],
+      "mitre_techniques": ["T1059", "T1567"],
+      "cve": "CVE-2025-30106",
+      "remediation": "Pin to safe SHA or upgrade to v46+."
     },
     {
       "action": "aquasecurity/trivy-action",
       "compromised_at": "2026-03-19T00:00:00Z",
       "safe_sha": null,
       "advisory_url": "https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23",
-      "description": "Official trivy-action and setup-trivy GitHub Actions compromised alongside Trivy scanner binary. Injected credential-stealing malware.",
+      "description": "Official trivy-action compromised alongside Trivy scanner binary. Injected credential-stealing malware.",
       "status": "historical",
-      "affected_refs": []
+      "severity": "critical",
+      "affected_refs": [],
+      "malicious_shas": [],
+      "mitre_techniques": ["T1059", "T1567", "T1071"],
+      "cve": null,
+      "remediation": "Upgrade to latest version released after 2026-03-25. Verify checksums against official releases."
+    },
+    {
+      "action": "reviewdog/action-setup",
+      "compromised_at": "2024-04-16T00:00:00Z",
+      "safe_sha": "1d37051bd4e84d521994dac6dfe30f8b0d1b7a42",
+      "advisory_url": "https://github.com/reviewdog/reviewdog/security/advisories/GHSA-jp3p-8x86-6h52",
+      "description": "reviewdog/action-setup compromised. Malicious code stole repository secrets.",
+      "status": "historical",
+      "severity": "critical",
+      "affected_refs": ["v1", "v1.0.0", "v1.0.1", "v1.0.2", "v1.0.3", "v1.0.4", "v1.0.5"],
+      "malicious_shas": [],
+      "mitre_techniques": ["T1059", "T1567"],
+      "cve": "CVE-2024-34156",
+      "remediation": "Pin to SHA from before 2024-04-16 or upgrade to latest version."
+    },
+    {
+      "action": "codecov/codecov-action",
+      "compromised_at": "2024-01-31T00:00:00Z",
+      "safe_sha": null,
+      "advisory_url": "https://about.codecov.io/security-update/",
+      "description": "Codecov uploader bash script modified to exfiltrate CI environment variables. Affected all CI platforms.",
+      "status": "historical",
+      "severity": "critical",
+      "affected_refs": [],
+      "malicious_shas": [],
+      "mitre_techniques": ["T1071", "T1567"],
+      "cve": "CVE-2024-28179",
+      "remediation": "Migrate to codecov/codecov-action@v4+ with use_upload_token. Rotate all exposed secrets."
+    },
+    {
+      "action": "safetyculture/safetycasts",
+      "compromised_at": "2023-12-01T00:00:00Z",
+      "safe_sha": null,
+      "advisory_url": "https://github.com/securityalliance.org",
+      "description": "SafetyCulture GitHub Actions contained malicious code exfiltrating repository secrets.",
+      "status": "historical",
+      "severity": "high",
+      "affected_refs": [],
+      "malicious_shas": [],
+      "mitre_techniques": ["T1567"],
+      "cve": null,
+      "remediation": "Remove all SafetyCulture actions. Rotate any secrets from CI environments using these actions."
     }
   ]
 }
